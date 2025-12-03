@@ -82,9 +82,9 @@
     {q: '¿Consumes alimentos o bebidas que requieren usar las manos mientras conduces?',
      opts: ['Nunca ','Raramente ','A veces ','Frecuentemente ']},
     {q: '¿Conduces mientras estás cansado o con sueño leve?',
-     opts: ['Nunca ','Raramente ','A veces ','Frecuentemente ']},
+     opts: ['Nunca ','Raramente ','A veces ','Frecuentemen']},
     {q: '¿Ajustas radio, clima o dispositivos cuando estás en movimiento?',
-     opts: ['Nunca ','Raramente ','A veces ','Frecuentemente ']}
+     opts: ['Nunca','Raramente ','A veces ','Frecuentemente ']}
   ];
 
   // Estado
@@ -151,7 +151,9 @@
   }
 
   prevBtn.addEventListener('click', ()=>{ if(current>0){ current--; renderQuestion(current);} });
-  nextBtn.addEventListener('click', ()=>{ if(current<questions.length-1){ current++; renderQuestion(current);} });
+  nextBtn.addEventListener('click', ()=>{
+    if(answers[current] === null){ alert('Debes responder esta pregunta antes de continuar.'); return; }
+    if(current<questions.length-1){ current++; renderQuestion(current);} });('click', ()=>{ if(current<questions.length-1){ current++; renderQuestion(current);} });
 
   submitBtn.addEventListener('click', ()=>{
     if(answers.some(a=>a===null)){
